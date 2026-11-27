@@ -62,11 +62,7 @@ final class AuthorReadRouter
         return array_values($candidates);
     }
 
-    /*
-     * Greedy set cover: repeatedly pick the relay that reaches the most authors who
-     * are still below the redundancy target, until no relay reaches such an author.
-     * Ties go to the relay seen first, so the plan is deterministic.
-     */
+    // Deliberate: greedy set cover, ties to the relay seen first — see ADR-0021
     /**
      * @param list<array{relay: RelayUrl, authors: list<PublicKey>}> $candidates
      *
